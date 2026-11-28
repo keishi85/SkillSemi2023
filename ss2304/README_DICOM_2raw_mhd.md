@@ -1,5 +1,9 @@
 # スキルゼミ課題 SS2304-01
 
+[日本語](#日本語) | [English](#english)
+
+## 日本語
+
 ## 課題名：DICOMファイルを読み込み，3次元データを保存
 
 氏名：金子慧士
@@ -11,7 +15,10 @@
 
 ## 実行方法
 
-- % python3 DICOM2raw_mhd.py (データのあるフォルダ名) (アウトプットのファイル名)
+```sh
+cd src
+python3 DICOM2raw_mhd.py path/to/dicom output_name
+```
 
 ## 使い方
 ```
@@ -43,5 +50,17 @@ ElementDataFile = HeadSample2.raw
 - MetaImageWriterクラスでは，インストラクタの引数に保存先のディレクトリのパスを指定
 - save_as_metaimageの引数には，三次元データ，ヘッダー情報（辞書形式），保存ファイル名を指定
 
+## English
 
+### Converting DICOM slices to a 3D volume
 
+Originally developed on macOS Ventura 13.3.1 with Python 3.9.12.
+
+```sh
+cd src
+python3 DICOM2raw_mhd.py path/to/dicom output_name
+```
+
+`DICOMHandler` reads the DICOM files in the input directory, sorts them by `InstanceNumber` and stacks them into a 3D volume. It builds a MetaImage header dictionary containing fields such as dimensions, element type and spacing, byte order and the RAW filename.
+
+`MetaImageWriter` takes an output directory and writes the volume and its header as a RAW/MHD pair. The script uses `../data/HeadCtSample_2022` as its output directory. Change the path in the script to use a different location. See the Japanese section for the sample header and Python snippet.

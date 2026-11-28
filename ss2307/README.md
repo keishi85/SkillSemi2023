@@ -1,5 +1,9 @@
 # スキルゼミ課題 SS2307
 
+[日本語](#日本語) | [English](#english)
+
+## 日本語
+
 ## 課題名： C++ 3次元画像の補間
 
 氏名：金子慧士
@@ -36,3 +40,17 @@ mhd, rawファイルの読み書きを行うクラスが適されています
 ##　参考資料
 https://imagingsolution.blog.fc2.com/blog-entry-142.html
 
+## English
+
+### Tricubic interpolation of 3D images
+
+The program resamples a medical image volume along the Z axis to match the in-plane voxel spacing. It reads and writes MHD/RAW pairs using the classes in `mhdRaw.hpp`. The original environment was macOS Ventura 13.3.1 with Clang 14.0.3.
+
+```sh
+g++ -O2 -std=c++14 main.cpp
+./a.out
+```
+
+The example reads `ss2307_data/ChestCT.mhd` and `ss2307_data/ChestCT.raw`, then writes `output.mhd` and `output.raw` in the same directory. Edit the paths in `main.cpp` for a different input or to avoid overwriting an earlier output.
+
+[Interpolation reference (Japanese)](https://imagingsolution.blog.fc2.com/blog-entry-142.html)
